@@ -1,0 +1,18 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Misconception Map</title>
+<style>body{font-family:system-ui;max-width:900px;margin:auto;padding:24px;background:#f6f7fb;color:#172033} .card{background:#fff;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 4px 20px #0001} button{background:#4f46e5;color:#fff;border:0;padding:12px 18px;border-radius:10px;cursor:pointer} .opt{display:block;width:100%;text-align:left;margin:8px 0;background:#eef2ff;color:#172033} .bar{height:12px;background:#e5e7eb;border-radius:9px}.fill{height:100%;background:#22c55e;border-radius:9px}</style>
+<h1>🧭 Misconception Map</h1><p>Most quizzes tell learners <b>that</b> they are wrong. Misconception Map diagnoses <b>why</b>: every distractor maps to a named misconception, then routes the learner to the exact prerequisite to repair.</p>
+<div class=card id=quiz></div><div class=card id=result>Answer 6 diagnostic questions (fractions, percentages, algebra).</div>
+<script>
+const Q=[
+{q:"Which is larger: 1/3 or 1/4?",o:[["1/3","ok"],["1/4","bigger-denominator = bigger number"],["Equal","unit fractions are equal"]],fix:"Unit fractions: more equal parts means each part is smaller."},
+{q:"1/2 + 1/3 = ?",o:[["5/6","ok"],["2/5","adding numerators and denominators"],["1/5","adding denominators only"]],fix:"Use a common denominator before adding numerators."},
+{q:"A $80 item is discounted 25%. Price?",o:[["$60","ok"],["$55","subtracting percent as dollars"],["$20","reporting discount instead of final price"]],fix:"25% of 80 is 20; final price = 80−20."},
+{q:"If x+7=12, x=?",o:[["5","ok"],["19","adding instead of inverse operation"],["12/7","treating addition as multiplication"]],fix:"Undo +7 by subtracting 7 from both sides."},
+{q:"0.5 × 0.5 = ?",o:[["0.25","ok"],["1.0","adding decimals instead of multiplying"],["0.5","identity misconception"]],fix:"Half of one-half is one-quarter."},
+{q:"Slope of y=3x+2?",o:[["3","ok"],["2","confusing intercept with slope"],["5","adding slope and intercept"]],fix:"In y=mx+b, m is slope and b is intercept."}];
+let i=0,score=0,miss=[];
+function render(){ if(i>=Q.length){result.innerHTML=`<h2>Diagnosis</h2><div class=bar><div class=fill style="width:${score/Q.length*100}%"></div></div><p><b>${score}/${Q.length}</b> correct.</p>`+(miss.length?miss.map(m=>`<p>⚠️ <b>${m[0]}</b><br>Repair: ${m[1]}</p>`).join(''):'<p>✅ No misconceptions detected. Next: transfer problems.</p>')+`<button onclick="location.reload()">Retake</button>`;quiz.innerHTML='<h2>Done</h2>';return;}
+quiz.innerHTML=`<h2>Question ${i+1}/${Q.length}</h2><p>${Q[i].q}</p>`+Q[i].o.map((o,j)=>`<button class=opt onclick="ans(${j})">${o[0]}</button>`).join('');}
+function ans(j){let m=Q[i].o[j][1]; if(m=='ok')score++; else miss.push([m,Q[i].fix]); i++; render();}
+render();
+</script></html>
